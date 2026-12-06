@@ -13,6 +13,8 @@ if(filmDialog){
   if(filmDialog.open)return;
   filmDialog.show();
   const filmSource=button.dataset.filmSrc||(('zh-Hant'===document.documentElement.lang)?'https://daehan490-jpg.github.io/rexsteel-website/assets/wonderarch-tc.mp4':('tr'===document.documentElement.lang)?'https://daehan490-jpg.github.io/rexsteel-website/assets/wonderarch-tr.mp4':(('ar'===document.documentElement.lang)?'https://daehan490-jpg.github.io/rexsteel-website/assets/wonderarch-ar.mp4':'https://daehan490-jpg.github.io/rexsteel-website/assets/wonderarch.mp4'));
+  const productionCredit=filmDialog.querySelector('[data-promo-film-credit]');
+  if(productionCredit)productionCredit.hidden=Boolean(button.dataset.filmSrc);
   if(filmVideo.getAttribute('src')!==filmSource)filmVideo.src=filmSource;
   else filmVideo.currentTime=0;
   filmVideo.muted=false;
