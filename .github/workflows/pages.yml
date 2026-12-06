@@ -23,7 +23,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/rexsteel-public"
           cp -- *.html *.css *.js .nojekyll "$RUNNER_TEMP/rexsteel-public/"
-          cp -R assets files "$RUNNER_TEMP/rexsteel-public/"
+          cp -R assets files doors "$RUNNER_TEMP/rexsteel-public/"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/rexsteel-public
