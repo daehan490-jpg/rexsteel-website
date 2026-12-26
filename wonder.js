@@ -6,40 +6,6 @@ if(picture){document.querySelectorAll('#gallery figure img,#product figure img,#
 function bars(){const height=(document.querySelector('.hdr')?.offsetHeight||0)+(document.querySelector('.subnav')?.offsetHeight||0)+12;document.documentElement.style.scrollPaddingTop=height+'px'}
 addEventListener('load',bars);addEventListener('resize',bars);bars();
 
-const filmDialog=document.getElementById('wonder-film');
-if(filmDialog){
- const filmVideo=filmDialog.querySelector('video');
- const openFilm=(button,automatic=false)=>{
-  if(filmDialog.open)return;
-  filmDialog.show();
-  const filmSource=button.dataset.filmSrc||(('zh-Hant'===document.documentElement.lang)?'https://daehan490-jpg.github.io/rexsteel-website/assets/wonderarch-tc.mp4':('tr'===document.documentElement.lang)?'https://daehan490-jpg.github.io/rexsteel-website/assets/wonderarch-tr.mp4':(('ar'===document.documentElement.lang)?'https://daehan490-jpg.github.io/rexsteel-website/assets/wonderarch-ar.mp4':'https://daehan490-jpg.github.io/rexsteel-website/assets/wonderarch.mp4'));
-  const productionCredit=filmDialog.querySelector('[data-promo-film-credit]');
-  if(productionCredit)productionCredit.hidden=Boolean(button.dataset.filmSrc);
-  if(filmVideo.getAttribute('src')!==filmSource)filmVideo.src=filmSource;
-  else filmVideo.currentTime=0;
-  filmVideo.muted=false;
-  filmVideo.play().catch(()=>{if(automatic&&filmDialog.open){filmVideo.muted=true;filmVideo.play().catch(()=>{});}});
- };
- document.querySelectorAll('[data-wonder-film]').forEach(button=>button.addEventListener('click',()=>openFilm(button)));
- const entryURL=new URL(location.href);
- if(entryURL.searchParams.get('film')==='1'){
-  openFilm(document.querySelector('.has-hero [data-wonder-film]'),true);
-  entryURL.searchParams.delete('film');
-  history.replaceState(null,'',entryURL.pathname+entryURL.search+entryURL.hash);
- }
- filmDialog.querySelector('[data-film-close]').addEventListener('click',()=>filmDialog.close());
- filmDialog.addEventListener('keydown',event=>{if(event.key==='Escape'&&!document.fullscreenElement){event.preventDefault();filmDialog.close();}});
- filmDialog.addEventListener('click',event=>{
-  if(event.target!==filmDialog)return;
-  const r=filmDialog.getBoundingClientRect();
-  if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)filmDialog.close();
- });
- filmDialog.addEventListener('close',()=>{
-  filmVideo.pause();
-  filmVideo.currentTime=0;
- });
-}
-
 // Wait for preceding images before jumping, so late image sizing cannot displace the gallery.
 document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',async event=>{
  const hash=link.getAttribute('href');const target=document.getElementById(hash.slice(1));
